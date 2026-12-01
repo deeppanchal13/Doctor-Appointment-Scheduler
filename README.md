@@ -128,4 +128,54 @@ Implemented appointment booking using function overloading.
 - Exception Handling
 
 
+-------------------------------------------------------------------------------------------------------------------------
 
+## Part 6: File Handling and Exception Handling
+
+Implemented file handling to store appointment details permanently.
+
+### File Handling
+- `ofstream` - Used to write appointment details.
+- `appointments.txt` - Stores appointment records.
+- `ios::app` - Adds new records without deleting existing data.
+- `close()` - Closes the file after writing.
+
+### Exception Handling
+- `try` - Executes code that may generate an error.
+- `catch` - Handles exceptions.
+- `throw` - Generates or rethrows an exception.
+- `runtime_error` - Handles runtime errors.
+
+### Additional Feature
+If saving an appointment to the file fails, the booked slot is released.
+
+### Concepts Used
+- File Handling
+- Exception Handling
+- Try-Catch-Throw
+- File Streams
+
+
+------------------------------------------------------------------------------------------------------------------------------
+
+## Part 7: Appointment Cancellation and Schedule
+
+Implemented appointment cancellation and daily schedule display.
+
+### Functions
+
+- `cancelAppointment()` - Cancels a booked appointment using Doctor ID and slot number.
+- `displaySchedule()` - Displays all currently booked appointments.
+
+### Cancellation Process
+- Searches for the doctor.
+- Releases the selected slot.
+- Removes the appointment record from the array.
+- Updates the appointment count.
+
+### Concepts Used
+- Nested Loops
+- Arrays
+- Array Element Shifting
+- Conditional Statements
+- Exception Handling

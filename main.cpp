@@ -142,6 +142,25 @@ private:
 
     int appointmentCount;
 
+
+    // Save Appointment in File
+    void saveAppointment(Appointment a) {
+
+        ofstream file("appointments.txt", ios::app);
+
+        if (!file) {
+            throw runtime_error("Unable to open file!");
+        }
+
+        file << a.doctorId << " | "
+             << a.doctorName << " | "
+             << a.patientName << " | "
+             << a.time << endl;
+
+        file.close();
+    }
+
+
 public:
 
     // Default Constructor
@@ -243,6 +262,59 @@ public:
 
         throw runtime_error("No available doctor or slot!");
     }
+
+
+    // Cancel Appointment
+    void cancelAppointment(int id, int slot) {
+
+        for (int i = 0; i < 3; i++) {
+
+            if (doctors[i].getId() == id) {
+
+                doctors[i].cancelSlot(slot);
+
+                for (int j = 0; j < appointmentCount; j++) {
+
+                    if (appointments[j].doctorId == id &&
+                        appointments[j].time == doctors[i].slotTimes[slot - 1]) {
+
+                        for (int k = j; k < appointmentCount - 1; k++) {
+                            appointments[k] = appointments[k + 1];
+                        }
+
+                        appointmentCount--;
+                        cout << "\nAppointment Cancelled Successfully!\n";
+                        return;
+                    }
+                }
+
+                throw runtime_error("Appointment record not found!");
+            }
+        }
+
+        throw runtime_error("Doctor ID not found!");
+    }
+
+
+    // Display Daily Schedule
+    void displaySchedule() {
+
+        cout << "\n========== DAILY SCHEDULE ==========\n";
+
+        if (appointmentCount == 0) {
+            cout << "No appointments booked!\n";
+            return;
+        }
+
+        for (int i = 0; i < appointmentCount; i++) {
+
+            cout << "\nDoctor: " << appointments[i].doctorName;
+            cout << "\nDoctor ID: " << appointments[i].doctorId;
+            cout << "\nPatient: " << appointments[i].patientName;
+            cout << "\nTime: " << appointments[i].time << endl;
+        }
+    }
+
 
 };
 
