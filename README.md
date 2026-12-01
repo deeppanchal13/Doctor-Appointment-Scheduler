@@ -53,3 +53,30 @@ Created a Doctor class to store doctor information and manage appointment slot d
 - Default Constructor
 - Parameterized Constructor
 - Getter Functions
+
+
+---------------------------------------------------------------------------------------------------------------------
+## Part 3: Slot Management
+
+Added slot management functionality inside the Doctor class.
+
+### Functions
+- `displaySlots()` - Displays all five appointment slots.
+- `bookSlot()` - Books a selected appointment slot.
+- `cancelSlot()` - Cancels an existing appointment.
+- `isAvailable()` - Checks whether a slot is available.
+
+### Slot Status
+- `0` - Available
+- `1` - Booked
+
+### Exception Handling
+- `out_of_range` - Handles invalid slot numbers.
+- `runtime_error` - Handles already booked or unbooked slots.
+
+### Concepts Used
+- Arrays
+- Conditional Statements
+- Loops
+- Exception Handling
+- Boolean Return Type

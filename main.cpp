@@ -87,6 +87,49 @@ public:
         cout << "\nName: " << name;
         cout << "\nSpeciality: " << speciality << endl;
     }
+
+
+    // Display Available Slots
+    void displaySlots() {
+        cout << "\nAvailable Slots:\n";
+
+        for (int i = 0; i < 5; i++) {
+            cout << i + 1 << ". " << slotTimes[i];
+
+            if (slots[i] == 0)
+                cout << " - Available\n";
+            else
+                cout << " - Booked\n";
+        }
+    }
+
+    // Book Appointment Slot
+    void bookSlot(int slotNumber) {
+        if (slotNumber < 1 || slotNumber > 5)
+            throw out_of_range("Invalid slot number!");
+
+        if (slots[slotNumber - 1] == 1)
+            throw runtime_error("Slot already booked!");
+
+        slots[slotNumber - 1] = 1;
+    }
+
+    // Cancel Appointment Slot
+    void cancelSlot(int slotNumber) {
+        if (slotNumber < 1 || slotNumber > 5)
+            throw out_of_range("Invalid slot number!");
+
+        if (slots[slotNumber - 1] == 0)
+            throw runtime_error("Slot is not booked!");
+
+        slots[slotNumber - 1] = 0;
+    }
+
+    // Check Slot Availability
+    bool isAvailable(int slotNumber) {
+        return slots[slotNumber - 1] == 0;
+    }
+
 };
 
 
