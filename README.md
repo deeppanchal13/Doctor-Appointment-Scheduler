@@ -103,3 +103,29 @@ Created a Clinic class to manage doctors and appointments.
 - Encapsulation
 - Loops
 - Class Composition
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+## Part 5: Appointment Booking
+
+Implemented appointment booking using function overloading.
+
+### Booking Methods
+
+1. By Doctor ID and Slot Number.
+2. By Doctor Name and Preferred Time.
+3. By Doctor Speciality.
+
+### Common Function
+- `addAppointment()` - Handles the actual booking process and stores appointment details in the appointment array.
+
+### Concepts Used
+- Function Overloading
+- Arrays of Objects
+- Loops and Conditional Statements
+- Object Creation
+- Exception Handling
+
+
+

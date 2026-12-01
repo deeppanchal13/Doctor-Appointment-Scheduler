@@ -162,6 +162,88 @@ public:
             doctors[i].displaySlots();
         }
     }
+
+
+    // Common Appointment Booking Function
+    void addAppointment(int index, int slot, string patient) {
+
+        if (appointmentCount >= 100)
+            throw runtime_error("Appointment limit reached!");
+
+        doctors[index].bookSlot(slot);
+
+        Appointment a(
+            doctors[index].getId(),
+            doctors[index].getName(),
+            patient,
+            doctors[index].slotTimes[slot - 1]
+        );
+
+        appointments[appointmentCount] = a;
+        appointmentCount++;
+
+        cout << "\nAppointment booked successfully!";
+        cout << "\nPatient: " << patient;
+        cout << "\nDoctor: " << doctors[index].getName();
+        cout << "\nTime: " << a.time << endl;
+    }
+
+    // Booking by Doctor ID
+    void bookAppointment(int id, int slot, string patient) {
+
+        for (int i = 0; i < 3; i++) {
+
+            if (doctors[i].getId() == id) {
+                addAppointment(i, slot, patient);
+                return;
+            }
+        }
+
+        throw runtime_error("Doctor ID not found!");
+    }
+
+    // Booking by Doctor Name and Time
+    void bookAppointment(string name, string time, string patient) {
+
+        for (int i = 0; i < 3; i++) {
+
+            if (doctors[i].getName() == name) {
+
+                for (int j = 0; j < 5; j++) {
+
+                    if (doctors[i].slotTimes[j] == time) {
+                        addAppointment(i, j + 1, patient);
+                        return;
+                    }
+                }
+
+                throw runtime_error("Invalid time!");
+            }
+        }
+
+        throw runtime_error("Doctor not found!");
+    }
+
+    // Booking by Speciality
+    void bookAppointment(string speciality, string patient) {
+
+        for (int i = 0; i < 3; i++) {
+
+            if (doctors[i].getSpeciality() == speciality) {
+
+                for (int j = 1; j <= 5; j++) {
+
+                    if (doctors[i].isAvailable(j)) {
+                        addAppointment(i, j, patient);
+                        return;
+                    }
+                }
+            }
+        }
+
+        throw runtime_error("No available doctor or slot!");
+    }
+
 };
 
 
