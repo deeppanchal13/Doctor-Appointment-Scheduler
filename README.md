@@ -80,3 +80,26 @@ Added slot management functionality inside the Doctor class.
 - Loops
 - Exception Handling
 - Boolean Return Type
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+## Part 4: Clinic Class
+
+Created a Clinic class to manage doctors and appointments.
+
+### Data Members
+- `doctors[3]` - Stores three Doctor objects.
+- `appointments[100]` - Stores appointment records.
+- `appointmentCount` - Maintains the number of booked appointments.
+
+### Functions
+- `Clinic()` - Initializes doctors and appointment count.
+- `displayDoctors()` - Displays doctor details and available slots.
+
+### Concepts Used
+- Array of Objects
+- Constructors
+- Encapsulation
+- Loops
+- Class Composition

@@ -133,6 +133,38 @@ public:
 };
 
 
+// Clinic Class
+class Clinic {
+private:
+
+    Doctor doctors[3];
+    Appointment appointments[100];
+
+    int appointmentCount;
+
+public:
+
+    // Default Constructor
+    Clinic() {
+        appointmentCount = 0;
+
+        doctors[0] = Doctor(101, "Dr. Sharma", "Cardiology");
+        doctors[1] = Doctor(102, "Dr. Verma", "Neurology");
+        doctors[2] = Doctor(103, "Dr. Gupta", "Orthopedic");
+    }
+
+    // Display All Doctors
+    void displayDoctors() {
+        cout << "\n========== DOCTOR LIST ==========\n";
+
+        for (int i = 0; i < 3; i++) {
+            doctors[i].displayDoctor();
+            doctors[i].displaySlots();
+        }
+    }
+};
+
+
 
 int main()
 {
