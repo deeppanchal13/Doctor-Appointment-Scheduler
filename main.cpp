@@ -1,20 +1,25 @@
 #include <iostream>
-#include <string>
 #include <fstream>
+#include <string>
+#include <stdexcept>
 
 using namespace std;
 
+// Appointment Class
 class Appointment {
 public:
+
     int doctorId;
     string doctorName;
     string patientName;
     string time;
 
+    // Default Constructor
     Appointment() {
         doctorId = 0;
     }
 
+    // Parameterized Constructor
     Appointment(int id, string dName, string pName, string t) {
         doctorId = id;
         doctorName = dName;
@@ -23,6 +28,9 @@ public:
     }
 };
 
+
+
+// Doctor Class
 class Doctor {
 private:
     int doctorId;
@@ -40,6 +48,7 @@ public:
         "03:00 PM"
     };
 
+    // Default Constructor
     Doctor() {
         doctorId = 0;
 
@@ -48,6 +57,7 @@ public:
         }
     }
 
+    // Parameterized Constructor
     Doctor(int id, string n, string s) {
         doctorId = id;
         name = n;
@@ -58,6 +68,7 @@ public:
         }
     }
 
+    // Getter Functions
     int getId() {
         return doctorId;
     }
@@ -70,55 +81,11 @@ public:
         return speciality;
     }
 
+    // Display Doctor Details
     void displayDoctor() {
         cout << "\nDoctor ID: " << doctorId;
         cout << "\nName: " << name;
         cout << "\nSpeciality: " << speciality << endl;
-    }
-
-    void displaySlots() {
-        cout << "\nAvailable Slots:\n";
-
-        for (int i = 0; i < 5; i++) {
-            cout << i + 1 << ". " << slotTimes[i];
-
-            if (slots[i] == 0)
-                cout << " - Available\n";
-            else
-                cout << " - Booked\n";
-        }
-    }
-
-    void bookSlot(int slotNumber) {
-        if (slotNumber < 1 || slotNumber > 5) {
-            throw out_of_range("Invalid slot number!");
-        }
-
-        if (slots[slotNumber - 1] == 1) {
-            throw runtime_error("This slot is already booked!");
-        }
-
-        slots[slotNumber - 1] = 1;
-    }
-
-    void cancelSlot(int slotNumber) {
-        if (slotNumber < 1 || slotNumber > 5) {
-            throw out_of_range("Invalid slot number!");
-        }
-
-        if (slots[slotNumber - 1] == 0) {
-            throw runtime_error("This slot is not booked!");
-        }
-
-        slots[slotNumber - 1] = 0;
-    }
-
-    bool isAvailable(int slotNumber) {
-        return slots[slotNumber - 1] == 0;
-    }
-
-    string getSlotTime(int slotNumber) {
-        return slotTimes[slotNumber - 1];
     }
 };
 
@@ -142,6 +109,25 @@ int main()
     int choice;
     cout << "\nEnter your choice: ";
     cin >> choice;
+
+    while (true)
+    {
+        try
+        {
+            switch (choice)
+            {
+            case 1:
+                break;
+
+            default:
+                break;
+            }
+        }
+        catch (const std::exception &e)
+        {
+            std::cerr << e.what() << '\n';
+        }
+    }
 
     return 0;
 }

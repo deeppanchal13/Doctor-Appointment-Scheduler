@@ -1,0 +1,55 @@
+# Doctor Appointment Scheduler
+
+A simple C++ based Doctor Appointment Scheduler that allows users to book, cancel, and manage doctor appointments.
+
+## Project Overview
+
+This project is developed using Object-Oriented Programming (OOP) concepts in C++.
+It helps manage doctor details, patient information, appointment timings, and available slots.
+
+
+--------------------------------------------------------------------------------------------------------------
+## Part 1: Appointment Class
+
+Created an Appointment class to store appointment details.
+
+### Data Members
+- `doctorId` - Stores doctor ID.
+- `doctorName` - Stores doctor name.
+- `patientName` - Stores patient name.
+- `time` - Stores appointment time.
+
+### Constructors
+- Default Constructor
+- Parameterized Constructor
+
+### Concepts Used
+- Classes and Objects
+- Constructors
+- String Data Type
+
+
+----------------------------------------------------------------------------------------------------------------
+## Part 2: Doctor Class
+
+Created a Doctor class to store doctor information and manage appointment slot details.
+
+### Data Members
+- `doctorId` - Stores doctor ID.
+- `name` - Stores doctor name.
+- `speciality` - Stores doctor speciality.
+- `slots[5]` - Stores booking status of five slots.
+- `slotTimes[5]` - Stores appointment timings.
+
+### Functions
+- `getId()` - Returns doctor ID.
+- `getName()` - Returns doctor name.
+- `getSpeciality()` - Returns doctor speciality.
+- `displayDoctor()` - Displays doctor details.
+
+### Concepts Used
+- Encapsulation
+- Arrays
+- Default Constructor
+- Parameterized Constructor
+- Getter Functions
