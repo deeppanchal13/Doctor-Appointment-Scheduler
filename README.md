@@ -179,3 +179,27 @@ Implemented appointment cancellation and daily schedule display.
 - Array Element Shifting
 - Conditional Statements
 - Exception Handling
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+## Part 8: Main Function
+
+Implemented a menu-driven interface to connect all project functionalities.
+
+### Menu Options
+1. Display Doctors
+2. Book Appointment by Doctor ID
+3. Book Appointment by Doctor Name and Time
+4. Book Appointment by Speciality
+5. Cancel Appointment
+6. Display Daily Schedule
+7. Exit
+
+### Concepts Used
+- Main Function
+- Do-While Loop
+- Switch Case
+- User Input
+- Function Calling
+- Exception Handling

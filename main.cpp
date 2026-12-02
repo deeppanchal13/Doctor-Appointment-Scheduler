@@ -6,21 +6,23 @@
 using namespace std;
 
 // Appointment Class
-class Appointment {
+class Appointment
+{
 public:
-
     int doctorId;
     string doctorName;
     string patientName;
     string time;
 
     // Default Constructor
-    Appointment() {
+    Appointment()
+    {
         doctorId = 0;
     }
 
     // Parameterized Constructor
-    Appointment(int id, string dName, string pName, string t) {
+    Appointment(int id, string dName, string pName, string t)
+    {
         doctorId = id;
         doctorName = dName;
         patientName = pName;
@@ -28,10 +30,9 @@ public:
     }
 };
 
-
-
 // Doctor Class
-class Doctor {
+class Doctor
+{
 private:
     int doctorId;
     string name;
@@ -39,61 +40,68 @@ private:
     int slots[5];
 
 public:
-
     string slotTimes[5] = {
         "10:00 AM",
         "11:00 AM",
         "12:00 PM",
         "02:00 PM",
-        "03:00 PM"
-    };
+        "03:00 PM"};
 
     // Default Constructor
-    Doctor() {
+    Doctor()
+    {
         doctorId = 0;
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++)
+        {
             slots[i] = 0;
         }
     }
 
     // Parameterized Constructor
-    Doctor(int id, string n, string s) {
+    Doctor(int id, string n, string s)
+    {
         doctorId = id;
         name = n;
         speciality = s;
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++)
+        {
             slots[i] = 0;
         }
     }
 
     // Getter Functions
-    int getId() {
+    int getId()
+    {
         return doctorId;
     }
 
-    string getName() {
+    string getName()
+    {
         return name;
     }
 
-    string getSpeciality() {
+    string getSpeciality()
+    {
         return speciality;
     }
 
     // Display Doctor Details
-    void displayDoctor() {
+    void displayDoctor()
+    {
         cout << "\nDoctor ID: " << doctorId;
         cout << "\nName: " << name;
         cout << "\nSpeciality: " << speciality << endl;
     }
 
-
     // Display Available Slots
-    void displaySlots() {
+    void displaySlots()
+    {
         cout << "\nAvailable Slots:\n";
 
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 5; i++)
+        {
             cout << i + 1 << ". " << slotTimes[i];
 
             if (slots[i] == 0)
@@ -104,7 +112,8 @@ public:
     }
 
     // Book Appointment Slot
-    void bookSlot(int slotNumber) {
+    void bookSlot(int slotNumber)
+    {
         if (slotNumber < 1 || slotNumber > 5)
             throw out_of_range("Invalid slot number!");
 
@@ -115,7 +124,8 @@ public:
     }
 
     // Cancel Appointment Slot
-    void cancelSlot(int slotNumber) {
+    void cancelSlot(int slotNumber)
+    {
         if (slotNumber < 1 || slotNumber > 5)
             throw out_of_range("Invalid slot number!");
 
@@ -126,29 +136,29 @@ public:
     }
 
     // Check Slot Availability
-    bool isAvailable(int slotNumber) {
+    bool isAvailable(int slotNumber)
+    {
         return slots[slotNumber - 1] == 0;
     }
-
 };
 
-
 // Clinic Class
-class Clinic {
+class Clinic
+{
 private:
-
     Doctor doctors[3];
     Appointment appointments[100];
 
     int appointmentCount;
 
-
     // Save Appointment in File
-    void saveAppointment(Appointment a) {
+    void saveAppointment(Appointment a)
+    {
 
         ofstream file("appointments.txt", ios::app);
 
-        if (!file) {
+        if (!file)
+        {
             throw runtime_error("Unable to open file!");
         }
 
@@ -160,11 +170,10 @@ private:
         file.close();
     }
 
-
 public:
-
     // Default Constructor
-    Clinic() {
+    Clinic()
+    {
         appointmentCount = 0;
 
         doctors[0] = Doctor(101, "Dr. Sharma", "Cardiology");
@@ -173,18 +182,20 @@ public:
     }
 
     // Display All Doctors
-    void displayDoctors() {
+    void displayDoctors()
+    {
         cout << "\n========== DOCTOR LIST ==========\n";
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
+        {
             doctors[i].displayDoctor();
             doctors[i].displaySlots();
         }
     }
 
-
     // Common Appointment Booking Function
-    void addAppointment(int index, int slot, string patient) {
+    void addAppointment(int index, int slot, string patient)
+    {
 
         if (appointmentCount >= 100)
             throw runtime_error("Appointment limit reached!");
@@ -195,8 +206,7 @@ public:
             doctors[index].getId(),
             doctors[index].getName(),
             patient,
-            doctors[index].slotTimes[slot - 1]
-        );
+            doctors[index].slotTimes[slot - 1]);
 
         appointments[appointmentCount] = a;
         appointmentCount++;
@@ -208,11 +218,14 @@ public:
     }
 
     // Booking by Doctor ID
-    void bookAppointment(int id, int slot, string patient) {
+    void bookAppointment(int id, int slot, string patient)
+    {
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
+        {
 
-            if (doctors[i].getId() == id) {
+            if (doctors[i].getId() == id)
+            {
                 addAppointment(i, slot, patient);
                 return;
             }
@@ -222,15 +235,20 @@ public:
     }
 
     // Booking by Doctor Name and Time
-    void bookAppointment(string name, string time, string patient) {
+    void bookAppointment(string name, string time, string patient)
+    {
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
+        {
 
-            if (doctors[i].getName() == name) {
+            if (doctors[i].getName() == name)
+            {
 
-                for (int j = 0; j < 5; j++) {
+                for (int j = 0; j < 5; j++)
+                {
 
-                    if (doctors[i].slotTimes[j] == time) {
+                    if (doctors[i].slotTimes[j] == time)
+                    {
                         addAppointment(i, j + 1, patient);
                         return;
                     }
@@ -244,15 +262,20 @@ public:
     }
 
     // Booking by Speciality
-    void bookAppointment(string speciality, string patient) {
+    void bookAppointment(string speciality, string patient)
+    {
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
+        {
 
-            if (doctors[i].getSpeciality() == speciality) {
+            if (doctors[i].getSpeciality() == speciality)
+            {
 
-                for (int j = 1; j <= 5; j++) {
+                for (int j = 1; j <= 5; j++)
+                {
 
-                    if (doctors[i].isAvailable(j)) {
+                    if (doctors[i].isAvailable(j))
+                    {
                         addAppointment(i, j, patient);
                         return;
                     }
@@ -263,22 +286,27 @@ public:
         throw runtime_error("No available doctor or slot!");
     }
 
-
     // Cancel Appointment
-    void cancelAppointment(int id, int slot) {
+    void cancelAppointment(int id, int slot)
+    {
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3; i++)
+        {
 
-            if (doctors[i].getId() == id) {
+            if (doctors[i].getId() == id)
+            {
 
                 doctors[i].cancelSlot(slot);
 
-                for (int j = 0; j < appointmentCount; j++) {
+                for (int j = 0; j < appointmentCount; j++)
+                {
 
                     if (appointments[j].doctorId == id &&
-                        appointments[j].time == doctors[i].slotTimes[slot - 1]) {
+                        appointments[j].time == doctors[i].slotTimes[slot - 1])
+                    {
 
-                        for (int k = j; k < appointmentCount - 1; k++) {
+                        for (int k = j; k < appointmentCount - 1; k++)
+                        {
                             appointments[k] = appointments[k + 1];
                         }
 
@@ -295,18 +323,20 @@ public:
         throw runtime_error("Doctor ID not found!");
     }
 
-
     // Display Daily Schedule
-    void displaySchedule() {
+    void displaySchedule()
+    {
 
         cout << "\n========== DAILY SCHEDULE ==========\n";
 
-        if (appointmentCount == 0) {
+        if (appointmentCount == 0)
+        {
             cout << "No appointments booked!\n";
             return;
         }
 
-        for (int i = 0; i < appointmentCount; i++) {
+        for (int i = 0; i < appointmentCount; i++)
+        {
 
             cout << "\nDoctor: " << appointments[i].doctorName;
             cout << "\nDoctor ID: " << appointments[i].doctorId;
@@ -314,49 +344,111 @@ public:
             cout << "\nTime: " << appointments[i].time << endl;
         }
     }
-
-
 };
 
 
+int main() {
 
-int main()
-{
-
-    cout << "================================\n";
-    cout << "  DOCTOR APPOINTMENT SCHEDULER\n";
-    cout << "================================\n";
-
-    cout << "1. Display Doctors\n";
-    cout << "2. Book by Doctor ID and Slot\n";
-    cout << "3. Book by Doctor Name and Time\n";
-    cout << "4. Book by Speciality\n";
-    cout << "5. Cancel Appointment\n";
-    cout << "6. Display Daily Schedule\n";
-    cout << "7. Exit\n";
-
+    Clinic clinic;
     int choice;
-    cout << "\nEnter your choice: ";
-    cin >> choice;
 
-    while (true)
-    {
-        try
-        {
-            switch (choice)
-            {
-            case 1:
-                break;
+    do {
 
-            default:
-                break;
+        cout << "\n================================\n";
+        cout << "  DOCTOR APPOINTMENT SCHEDULER\n";
+        cout << "================================\n";
+
+        cout << "1. Display Doctors\n";
+        cout << "2. Book by Doctor ID\n";
+        cout << "3. Book by Doctor Name and Time\n";
+        cout << "4. Book by Speciality\n";
+        cout << "5. Cancel Appointment\n";
+        cout << "6. Display Daily Schedule\n";
+        cout << "7. Exit\n";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        try {
+
+            int id, slot;
+            string patient, name, time, speciality;
+
+            switch (choice) {
+
+                case 1:
+                    clinic.displayDoctors();
+                    break;
+
+                case 2:
+                    cout << "Enter Doctor ID: ";
+                    cin >> id;
+
+                    cout << "Enter Slot Number: ";
+                    cin >> slot;
+
+                    cout << "Enter Patient Name: ";
+                    cin.ignore();
+                    getline(cin, patient);
+
+                    clinic.bookAppointment(id, slot, patient);
+                    break;
+
+                case 3:
+                    cin.ignore();
+
+                    cout << "Enter Doctor Name: ";
+                    getline(cin, name);
+
+                    cout << "Enter Preferred Time: ";
+                    getline(cin, time);
+
+                    cout << "Enter Patient Name: ";
+                    getline(cin, patient);
+
+                    clinic.bookAppointment(name, time, patient);
+                    break;
+
+                case 4:
+                    cin.ignore();
+
+                    cout << "Enter Speciality: ";
+                    getline(cin, speciality);
+
+                    cout << "Enter Patient Name: ";
+                    getline(cin, patient);
+
+                    clinic.bookAppointment(speciality, patient);
+                    break;
+
+                case 5:
+                    cout << "Enter Doctor ID: ";
+                    cin >> id;
+
+                    cout << "Enter Slot Number: ";
+                    cin >> slot;
+
+                    clinic.cancelAppointment(id, slot);
+                    break;
+
+                case 6:
+                    clinic.displaySchedule();
+                    break;
+
+                case 7:
+                    cout << "\nThank You for using the Scheduler!\n";
+                    break;
+
+                default:
+                    cout << "\nInvalid Choice!\n";
             }
         }
-        catch (const std::exception &e)
-        {
-            std::cerr << e.what() << '\n';
+
+        catch (exception &e) {
+            cout << "\nError: " << e.what() << endl;
         }
-    }
+
+    } while (choice != 7);
 
     return 0;
 }
